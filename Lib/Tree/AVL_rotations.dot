@@ -1,0 +1,175 @@
+digraph AVL_Rotations {
+    rankdir=TB;
+    splines=ortho;
+    nodesep=0.6;
+    ranksep=0.8;
+    fontname="Arial";
+    fontsize=16;
+    label="AVL Tree Rotations — Four Cases";
+    labelloc=t;
+    
+    // Global node styles
+    node [fontname="Arial", fontsize=12];
+    
+    // ============ LL Case ============
+    subgraph cluster_LL {
+        label="LL Case: rightRotate(y)";
+        style=filled; bgcolor="#f0f0ff";
+        
+        // Before
+        y1 [label="y\nBF=+2", shape=circle, style=filled, fillcolor=lightblue, fontsize=11];
+        x1 [label="x\nBF=+1", shape=circle, style=filled, fillcolor=lightblue, fontsize=11];
+        T1_1 [label="T1", shape=circle, style=dotted];
+        T2_1 [label="T2", shape=circle, style=dotted];
+        T3_1 [label="T3", shape=circle, style=dotted];
+        
+        subgraph cluster_LL_before {
+            label="Before";
+            style=filled; bgcolor="#e8e8ff";
+            y1 -> x1 [label="L"];
+            y1 -> T3_1 [label="R"];
+            x1 -> T1_1 [label="L"];
+            x1 -> T2_1 [label="R"];
+        }
+        
+        // After
+        y1a [label="y\nBF=0", shape=circle, style=filled, fillcolor=lightgreen, fontsize=11];
+        x1a [label="x\nBF=0", shape=circle, style=filled, fillcolor=lightgreen, fontsize=11];
+        T1_1a [label="T1", shape=circle, style=dotted];
+        T2_1a [label="T2", shape=circle, style=dotted];
+        T3_1a [label="T3", shape=circle, style=dotted];
+        
+        subgraph cluster_LL_after {
+            label="After";
+            style=filled; bgcolor="#e8ffe8";
+            x1a -> T1_1a [label="L"];
+            x1a -> y1a [label="R"];
+            y1a -> T2_1a [label="L"];
+            y1a -> T3_1a [label="R"];
+        }
+    }
+    
+    // ============ RR Case ============
+    subgraph cluster_RR {
+        label="RR Case: leftRotate(x)";
+        style=filled; bgcolor="#fff0f0";
+        
+        x2 [label="x\nBF=-2", shape=circle, style=filled, fillcolor=lightblue, fontsize=11];
+        y2 [label="y\nBF=-1", shape=circle, style=filled, fillcolor=lightblue, fontsize=11];
+        T1_2 [label="T1", shape=circle, style=dotted];
+        T2_2 [label="T2", shape=circle, style=dotted];
+        T3_2 [label="T3", shape=circle, style=dotted];
+        
+        subgraph cluster_RR_before {
+            label="Before";
+            style=filled; bgcolor="#ffe8e8";
+            x2 -> T1_2 [label="L"];
+            x2 -> y2 [label="R"];
+            y2 -> T2_2 [label="L"];
+            y2 -> T3_2 [label="R"];
+        }
+        
+        x2a [label="x\nBF=0", shape=circle, style=filled, fillcolor=lightgreen, fontsize=11];
+        y2a [label="y\nBF=0", shape=circle, style=filled, fillcolor=lightgreen, fontsize=11];
+        T1_2a [label="T1", shape=circle, style=dotted];
+        T2_2a [label="T2", shape=circle, style=dotted];
+        T3_2a [label="T3", shape=circle, style=dotted];
+        
+        subgraph cluster_RR_after {
+            label="After";
+            style=filled; bgcolor="#e8ffe8";
+            y2a -> x2a [label="L"];
+            y2a -> T3_2a [label="R"];
+            x2a -> T1_2a [label="L"];
+            x2a -> T2_2a [label="R"];
+        }
+    }
+    
+    // ============ LR Case ============
+    subgraph cluster_LR {
+        label="LR Case: leftRotate(left) + rightRotate(y)";
+        style=filled; bgcolor="#fffff0";
+        
+        y3 [label="y\nBF=+2", shape=circle, style=filled, fillcolor=lightblue, fontsize=11];
+        x3 [label="x\nBF=-1", shape=circle, style=filled, fillcolor=lightblue, fontsize=11];
+        z3 [label="Z\nBF=+1", shape=circle, style=filled, fillcolor=orange, fontsize=11];
+        T1_3 [label="T1", shape=circle, style=dotted];
+        T2_3 [label="T2", shape=circle, style=dotted];
+        T3_3 [label="T3", shape=circle, style=dotted];
+        T4_3 [label="T4", shape=circle, style=dotted];
+        
+        subgraph cluster_LR_before {
+            label="Before";
+            style=filled; bgcolor="#ffffe8";
+            y3 -> x3 [label="L"];
+            y3 -> T4_3 [label="R"];
+            x3 -> T1_3 [label="L"];
+            x3 -> z3 [label="R"];
+            z3 -> T2_3 [label="L"];
+            z3 -> T3_3 [label="R"];
+        }
+        
+        z3a [label="Z\nBF=0", shape=circle, style=filled, fillcolor=lightgreen, fontsize=11];
+        x3a [label="x\nBF=0", shape=circle, style=filled, fillcolor=lightgreen, fontsize=11];
+        y3a [label="y\nBF=0", shape=circle, style=filled, fillcolor=lightgreen, fontsize=11];
+        T1_3a [label="T1", shape=circle, style=dotted];
+        T2_3a [label="T2", shape=circle, style=dotted];
+        T3_3a [label="T3", shape=circle, style=dotted];
+        T4_3a [label="T4", shape=circle, style=dotted];
+        
+        subgraph cluster_LR_after {
+            label="After";
+            style=filled; bgcolor="#e8ffe8";
+            z3a -> x3a [label="L"];
+            z3a -> y3a [label="R"];
+            x3a -> T1_3a [label="L"];
+            x3a -> T2_3a [label="R"];
+            y3a -> T3_3a [label="L"];
+            y3a -> T4_3a [label="R"];
+        }
+    }
+    
+    // ============ RL Case ============
+    subgraph cluster_RL {
+        label="RL Case: rightRotate(right) + leftRotate(x)";
+        style=filled; bgcolor="#f0ffff";
+        
+        x4 [label="x\nBF=-2", shape=circle, style=filled, fillcolor=lightblue, fontsize=11];
+        y4 [label="y\nBF=+1", shape=circle, style=filled, fillcolor=lightblue, fontsize=11];
+        z4 [label="Z\nBF=-1", shape=circle, style=filled, fillcolor=orange, fontsize=11];
+        T1_4 [label="T1", shape=circle, style=dotted];
+        T2_4 [label="T2", shape=circle, style=dotted];
+        T3_4 [label="T3", shape=circle, style=dotted];
+        T4_4 [label="T4", shape=circle, style=dotted];
+        
+        subgraph cluster_RL_before {
+            label="Before";
+            style=filled; bgcolor="#e8ffff";
+            x4 -> T1_4 [label="L"];
+            x4 -> y4 [label="R"];
+            y4 -> z4 [label="L"];
+            y4 -> T4_4 [label="R"];
+            z4 -> T2_4 [label="L"];
+            z4 -> T3_4 [label="R"];
+        }
+        
+        z4a [label="Z\nBF=0", shape=circle, style=filled, fillcolor=lightgreen, fontsize=11];
+        x4a [label="x\nBF=0", shape=circle, style=filled, fillcolor=lightgreen, fontsize=11];
+        y4a [label="y\nBF=0", shape=circle, style=filled, fillcolor=lightgreen, fontsize=11];
+        T1_4a [label="T1", shape=circle, style=dotted];
+        T2_4a [label="T2", shape=circle, style=dotted];
+        T3_4a [label="T3", shape=circle, style=dotted];
+        T4_4a [label="T4", shape=circle, style=dotted];
+        
+        subgraph cluster_RL_after {
+            label="After";
+            style=filled; bgcolor="#e8ffe8";
+            z4a -> x4a [label="L"];
+            z4a -> y4a [label="R"];
+            x4a -> T1_4a [label="L"];
+            x4a -> T2_4a [label="R"];
+            y4a -> T3_4a [label="L"];
+            y4a -> T4_4a [label="R"];
+        }
+    }
+}

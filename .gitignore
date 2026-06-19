@@ -1,0 +1,19 @@
+# Compiled objects
+*.o
+*.obj
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
